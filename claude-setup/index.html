@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Setup Service - Claude for Small Business</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #18181b;
+            --text-muted: #71717a;
+            --accent: #d97706;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero h1 span {
+            color: var(--accent);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        
+        .services {
+            padding: 4rem 0;
+            background: var(--card);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .service-card:hover {
+            border-color: var(--accent);
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        .service-card ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .service-card li {
+            padding: 0.4rem 0;
+            color: var(--text-muted);
+        }
+        .service-card li::before {
+            content: '✓';
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+        
+        .industries {
+            padding: 4rem 0;
+            background: var(--bg);
+        }
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .industry-tag {
+            background: var(--card);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .industry-tag .emoji {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>AI Chatbots for <span>Small Business</span></h1>
+            <p>We set up Claude-powered AI chatbots for local businesses. Customer support, lead qualification, appointment booking - without the tech headaches.</p>
+            <a href="#" class="cta-btn">Get Free AI Audit</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Customer Support Bot</h3>
+                    <div class="price">$750</div>
+                    <ul>
+                        <li>Answers FAQs 24/7</li>
+                        <li>Books appointments</li>
+                        <li>Routes complex issues</li>
+                        <li>Website + Facebook + SMS</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Lead Qualification Bot</h3>
+                    <div class="price">$1,000</div>
+                    <ul>
+                        <li>Engages website visitors</li>
+                        <li>Qualifies leads smartly</li>
+                        <li>Books sales calls</li>
+                        <li>Syncs with your CRM</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Monthly Support</h3>
+                    <div class="price">$300/mo</div>
+                    <ul>
+                        <li>Monitor conversations</li>
+                        <li>Improve responses</li>
+                        <li>Add new capabilities</li>
+                        <li>Monthly analytics</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="industries">
+        <div class="container">
+            <h2 class="section-title">Industries We Serve</h2>
+            
+            <div class="industry-grid">
+                <div class="industry-tag">
+                    <span class="emoji">🦷</span>
+                    Dental
+                </div>
+                <div class="industry-tag">
+                    <span class="emoji">💇</span>
+                    Salons
+                </div>
+                <div class="industry-tag">
+                    <span class="emoji">🔧</span>
+                    Contractors
+                </div>
+                <div class="industry-tag">
+                    <span class="emoji">🏥</span>
+                    Clinics
+                </div>
+                <div class="industry-tag">
+                    <span class="emoji">📊</span>
+                    Accounting
+                </div>
+                <div class="industry-tag">
+                    <span class="emoji">🛒</span>
+                    Retail
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>AI for businesses that don't speak tech.</p>
+        </div>
+    </footer>
+</body>
+</html>

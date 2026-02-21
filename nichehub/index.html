@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NicheHub - Build Your Micro-Community</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #ec4899;
+            --primary-dark: #db2777;
+            --secondary: #f97316;
+            --accent: #8b5cf6;
+            --bg: #fafaf9;
+            --card: #ffffff;
+            --text: #1c1917;
+            --text-muted: #78716c;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 50%, #f3e8ff 100%);
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.3);
+        }
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.4);
+        }
+        .cta-btn.secondary {
+            background: white;
+            color: var(--primary);
+            margin-left: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Features */
+        .features {
+            padding: 6rem 0;
+            background: var(--card);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .feature-card p {
+            color: var(--text-muted);
+        }
+        
+        /* Niches */
+        .niches {
+            padding: 6rem 0;
+            background: var(--bg);
+        }
+        .niches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .niche-tag {
+            background: var(--card);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .niche-tag:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        .niche-tag .emoji {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 6rem 0;
+            background: var(--card);
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .pricing-card:hover {
+            border-color: var(--primary);
+        }
+        .pricing-card.featured {
+            border-color: var(--primary);
+            position: relative;
+            transform: scale(1.02);
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .pricing-card li {
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+        }
+        .pricing-card li::before {
+            content: '✓';
+            color: var(--secondary);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #fff1f2 0%, #f3e8ff 100%);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .testimonial {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            background: var(--card);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .cta-btn.secondary { margin-left: 0; margin-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NicheHub</h1>
+            <p>Build and monetize your micro-community. The platform for creators who want to own their audience.</p>
+            <a href="#" class="cta-btn">Start Your Community</a>
+            <a href="#" class="cta-btn secondary">Explore Communities</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Everything You Need to Build a Thriving Community</h2>
+            <p class="section-subtitle">Tools designed for creators, coaches, and passionate leaders</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Instant Setup</h3>
+                    <p>Launch your community in minutes with customizable templates. No coding required.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Monetization Tools</h3>
+                    <p>Subscriptions, one-time payments, tips, courses, and events. Multiple revenue streams.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Apps</h3>
+                    <p>Native iOS and Android apps so your members stay connected on the go.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Discovery</h3>
+                    <p>Our algorithm helps people find your community based on their interests.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics</h3>
+                    <p>Track engagement, revenue, and growth with detailed insights.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Data Ownership</h3>
+                    <p>You own your member list and data. Export anytime, no lock-in.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="niches">
+        <div class="container">
+            <h2 class="section-title">Communities for Every Niche</h2>
+            <p class="section-subtitle">From hobbies to professions, find your people</p>
+            
+            <div class="niches-grid">
+                <div class="niche-tag">
+                    <span class="emoji">🌱</span>
+                    Rare Plant Collectors
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">🎨</span>
+                    UX Designers
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">🇪🇸</span>
+                    Spanish Learners
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">💪</span>
+                    Chronic Illness Support
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">🍜</span>
+                    NYC Foodies
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">🚀</span>
+                    Startup Founders
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">📸</span>
+                    Film Photographers
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">🧘</span>
+                    Meditation Practitioners
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">💻</span>
+                    Indie Hackers
+                </div>
+                <div class="niche-tag">
+                    <span class="emoji">🎸</span>
+                    Guitar Enthusiasts
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Fair Pricing</h2>
+            <p class="section-subtitle">Start free, scale as you grow. Only 5% transaction fee.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <ul>
+                        <li>1 community</li>
+                        <li>Up to 100 members</li>
+                        <li>Basic features</li>
+                        <li>Community support</li>
+                    </ul>
+                    <a href="#" class="cta-btn secondary">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Creator</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <ul>
+                        <li>3 communities</li>
+                        <li>Up to 1,000 members</li>
+                        <li>All monetization features</li>
+                        <li>Custom branding</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Start Free Trial</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Pro</h3>
+                    <div class="price">$79<span>/month</span></div>
+                    <ul>
+                        <li>Unlimited communities</li>
+                        <li>Up to 10,000 members</li>
+                        <li>API access</li>
+                        <li>Advanced analytics</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <a href="#" class="cta-btn secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Loved by Creators</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p>"I went from 500 Instagram followers to 200 paid community members in 3 months. NicheHub changed everything."</p>
+                    <div class="testimonial-author">— Sarah Chen, Rare Plant Community</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"Finally, a platform that understands creators. I own my audience and keep 95% of my revenue."</p>
+                    <div class="testimonial-author">— Marcus Johnson, UX Design Mentor</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"The discovery feature brought me members I never would have found on my own. Game changer."</p>
+                    <div class="testimonial-author">— Elena Rodriguez, Spanish Teacher</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NicheHub. Build your tribe. Monetize your passion.</p>
+        </div>
+    </footer>
+</body>
+</html>

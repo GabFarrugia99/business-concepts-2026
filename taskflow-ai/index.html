@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow AI - AI Agents for Small Business</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #06b6d4;
+            --accent: #f472b6;
+            --bg: #0a0a0f;
+            --card: #13131f;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg) 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        .hero-visual {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        .agent-demo {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary);
+        }
+        .agent-demo h4 {
+            color: var(--primary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        .agent-demo p {
+            font-size: 0.95rem;
+            margin: 0;
+            color: var(--text);
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* Agents */
+        .agents {
+            padding: 6rem 0;
+            background: var(--bg);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .agent-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        .agent-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .agent-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .agent-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .agent-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .agent-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+        .agent-stats span {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            color: var(--primary);
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--card) 100%);
+        }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        .step h3 {
+            margin-bottom: 0.5rem;
+        }
+        .step p {
+            color: var(--text-muted);
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 6rem 0;
+            background: var(--bg);
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        .pricing-card.featured {
+            border-color: var(--primary);
+            position: relative;
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .pricing-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .pricing-card li {
+            padding: 0.4rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .pricing-card li::before {
+            content: '✓';
+            color: var(--secondary);
+            margin-right: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <h1>Hire AI Agents for Your <span>Small Business</span></h1>
+                    <p>Deploy AI agents that work 24/7 to handle emails, social media, data entry, and lead qualification. No coding required.</p>
+                    <a href="#" class="cta-btn">Start Free Trial</a>
+                </div>
+                <div class="hero-visual">
+                    <div class="agent-demo">
+                        <h4>📧 Email Agent</h4>
+                        <p>"Responded to 47 customer inquiries and routed 3 complex issues to support team."</p>
+                    </div>
+                    <div class="agent-demo">
+                        <h4>📱 Social Agent</h4>
+                        <p>"Posted to Instagram, Twitter, and LinkedIn. Engagement up 23% this week."</p>
+                    </div>
+                    <div class="agent-demo">
+                        <h4>🎯 Lead Agent</h4>
+                        <p>"Qualified 12 leads and booked 4 meetings on your calendar."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="agents">
+        <div class="container">
+            <h2 class="section-title">Meet Your AI Team</h2>
+            <p class="section-subtitle">Pre-built agents ready to work in minutes, not months</p>
+            
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-icon">📧</div>
+                    <h3>Email Agent</h3>
+                    <p>Auto-responds to common inquiries, routes complex issues, and follows up on proposals.</p>
+                    <div class="agent-stats">
+                        <span>10+ hrs/week saved</span>
+                    </div>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon">📱</div>
+                    <h3>Social Media Agent</h3>
+                    <p>Creates, schedules posts, responds to comments, and tracks engagement across platforms.</p>
+                    <div class="agent-stats">
+                        <span>Consistent presence</span>
+                    </div>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon">📊</div>
+                    <h3>Data Entry Agent</h3>
+                    <p>Extracts data from emails and documents, updates CRMs, and generates reports automatically.</p>
+                    <div class="agent-stats">
+                        <span>Zero manual entry</span>
+                    </div>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon">🎯</div>
+                    <h3>Lead Qualification Agent</h3>
+                    <p>Engages website visitors, qualifies leads, and books meetings directly on your calendar.</p>
+                    <div class="agent-stats">
+                        <span>40% more conversions</span>
+                    </div>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon">📅</div>
+                    <h3>Scheduling Agent</h3>
+                    <p>Handles bookings, sends reminders, and reschedules based on your availability.</p>
+                    <div class="agent-stats">
+                        <span>40% fewer no-shows</span>
+                    </div>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon">📈</div>
+                    <h3>Analytics Agent</h3>
+                    <p>Monitors key metrics, alerts on anomalies, and delivers weekly performance reports.</p>
+                    <div class="agent-stats">
+                        <span>Data-driven decisions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Deploy in 3 Simple Steps</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Agent</h3>
+                    <p>Pick from our library of pre-built AI agents designed for specific business tasks.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Connect Your Tools</h3>
+                    <p>Integrate with your existing apps - Gmail, Slack, CRM, social media, and more.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Let It Work</h3>
+                    <p>Your AI agent starts working immediately. Monitor, refine, and scale as needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple Pricing</h2>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$49<span>/month</span></div>
+                    <ul>
+                        <li>2 AI agents</li>
+                        <li>1,000 tasks/month</li>
+                        <li>Basic integrations</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Growth</h3>
+                    <div class="price">$149<span>/month</span></div>
+                    <ul>
+                        <li>5 AI agents</li>
+                        <li>10,000 tasks/month</li>
+                        <li>All integrations</li>
+                        <li>Priority support</li>
+                        <li>Custom workflows</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Start Free Trial</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Business</h3>
+                    <div class="price">$399<span>/month</span></div>
+                    <ul>
+                        <li>Unlimited agents</li>
+                        <li>Unlimited tasks</li>
+                        <li>API access</li>
+                        <li>Dedicated support</li>
+                        <li>Custom training</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 TaskFlow AI. Built for the 32 million small businesses that power America.</p>
+        </div>
+    </footer>
+</body>
+</html>

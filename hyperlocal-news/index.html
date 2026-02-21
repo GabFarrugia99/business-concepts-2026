@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperlocal News Network - Your Neighborhood's News Source</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #fafaf9;
+            --card: #ffffff;
+            --text: #1c1917;
+            --text-muted: #78716c;
+            --accent: #059669;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero h1 span {
+            color: var(--accent);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        
+        .newsletters {
+            padding: 4rem 0;
+            background: var(--card);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .newsletter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .newsletter-card {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .newsletter-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .newsletter-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .subscriber-count {
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .content {
+            padding: 4rem 0;
+            background: var(--bg);
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .content-item {
+            text-align: center;
+        }
+        .content-item .emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .content-item h4 {
+            margin-bottom: 0.5rem;
+        }
+        .content-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Your Neighborhood's <span>Missing News Source</span></h1>
+            <p>Hyperlocal email newsletters covering the news, events, and stories that matter to your community. Big media ignores small towns - we don't.</p>
+            <a href="#" class="cta-btn">Find Your Local Newsletter</a>
+        </div>
+    </section>
+
+    <section class="newsletters">
+        <div class="container">
+            <h2 class="section-title">Active Newsletters</h2>
+            
+            <div class="newsletter-grid">
+                <div class="newsletter-card">
+                    <h3>Downtown Austin Food & Events</h3>
+                    <p>Weekly guide to the best restaurants, food trucks, and happenings downtown.</p>
+                    <div class="subscriber-count">5,200 subscribers</div>
+                </div>
+                
+                <div class="newsletter-card">
+                    <h3>Brooklyn Parents Weekend Guide</h3>
+                    <p>Family-friendly activities, parks, and events for Brooklyn parents.</p>
+                    <div class="subscriber-count">8,400 subscribers</div>
+                </div>
+                
+                <div class="newsletter-card">
+                    <h3>Phoenix Real Estate Weekly</h3>
+                    <p>Local market updates, new listings, and neighborhood spotlights.</p>
+                    <div class="subscriber-count">3,100 subscribers</div>
+                </div>
+                
+                <div class="newsletter-card">
+                    <h3>Seattle Tech Worker Digest</h3>
+                    <p>Networking events, job postings, and tech community news.</p>
+                    <div class="subscriber-count">12,000 subscribers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container">
+            <h2 class="section-title">What We Cover</h2>
+            
+            <div class="content-grid">
+                <div class="content-item">
+                    <div class="emoji">📰</div>
+                    <h4>Local News</h4>
+                    <p>The stories that affect your neighborhood</p>
+                </div>
+                
+                <div class="content-item">
+                    <div class="emoji">🎉</div>
+                    <h4>Events</h4>
+                    <p>Weekend happenings and local gatherings</p>
+                </div>
+                
+                <div class="content-item">
+                    <div class="emoji">🏪</div>
+                    <h4>Local Business</h4>
+                    <p>Spotlights on neighborhood shops and services</p>
+                </div>
+                
+                <div class="content-item">
+                    <div class="emoji">💬</div>
+                    <h4>Community</h4>
+                    <p>Voices and stories from your neighbors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Because local news matters.</p>
+        </div>
+    </footer>
+</body>
+</html>

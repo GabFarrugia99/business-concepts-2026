@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untapped Markets 2026 - Business Concepts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f;
+            --card: #13131f;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent1: #6366f1;
+            --accent2: #8b5cf6;
+            --accent3: #ec4899;
+            --accent4: #f59e0b;
+            --accent5: #10b981;
+            --accent6: #06b6d4;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            color: var(--text-muted);
+        }
+        
+        .concepts {
+            padding: 4rem 0;
+        }
+        
+        .concept-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .concept-card:nth-child(1) { border-left: 4px solid var(--accent1); }
+        .concept-card:nth-child(2) { border-left: 4px solid var(--accent2); }
+        .concept-card:nth-child(3) { border-left: 4px solid var(--accent3); }
+        .concept-card:nth-child(4) { border-left: 4px solid var(--accent4); }
+        .concept-card:nth-child(5) { border-left: 4px solid var(--accent5); }
+        .concept-card:nth-child(6) { border-left: 4px solid var(--accent6); }
+        
+        .concept-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .concept-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .concept-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .concept-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--accent1);
+            color: white;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .concept-preview {
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        .concept-preview::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, var(--card));
+        }
+        
+        .preview-content h4 {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+        }
+        .preview-content ul {
+            list-style: none;
+        }
+        .preview-content li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .preview-content li::before {
+            content: '→';
+            opacity: 0.5;
+        }
+        
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .concept-card {
+                grid-template-columns: 1fr;
+            }
+            .concept-stats {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Untapped Markets 2026</h1>
+            <p>Six high-potential business concepts researched from Reddit and market analysis</p>
+        </div>
+    </header>
+
+    <section class="concepts">
+        <div class="container">
+
+            <!-- Flare -->
+            <div class="concept-card">
+                <div class="concept-content">
+                    <h2>Flare</h2>
+                    <p>AI-powered chronic disease management with predictive analytics. Building on the $33B disease management market.</p>
+                    <div class="concept-stats">
+                        <div class="stat">
+                            <div class="stat-value">$33B</div>
+                            <div class="stat-label">Market by 2034</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">133M</div>
+                            <div class="stat-label">Potential Users</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$9.99</div>
+                            <div class="stat-label">Monthly Price</div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-links">
+                        <a href="./flare/index.html" class="btn btn-primary">View Landing Page</a>
+                        <a href="./flare/README.md" class="btn btn-secondary">Read Business Plan</a>
+                    </div>
+                </div>
+                
+                <div class="concept-preview">
+                    <div class="preview-content">
+                        <h4>Key Features</h4>
+                        <ul>
+                            <li>Predictive AI for flare-ups</li>
+                            <li>Care team coordination</li>
+                            <li>Smart medication reminders</li>
+                            <li>Multi-condition support</li>
+                            <li>HIPAA-compliant security</li>
+                            <li>Wearable integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TaskFlow AI -->
+            <div class="concept-card">
+                <div class="concept-content">
+                    <h2>TaskFlow AI</h2>
+                    <p>Pre-built AI agents for small business automation. Email, social media, data entry, and lead qualification handled by AI.</p>
+                    <div class="concept-stats">
+                        <div class="stat">
+                            <div class="stat-value">32M</div>
+                            <div class="stat-label">US Small Businesses</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$49B</div>
+                            <div class="stat-label">AI Automation Market</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$149</div>
+                            <div class="stat-label">Monthly Price</div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-links">
+                        <a href="./taskflow-ai/index.html" class="btn btn-primary">View Landing Page</a>
+                        <a href="./taskflow-ai/README.md" class="btn btn-secondary">Read Business Plan</a>
+                    </div>
+                </div>
+                
+                <div class="concept-preview">
+                    <div class="preview-content">
+                        <h4>AI Agents</h4>
+                        <ul>
+                            <li>Email Agent - Auto-respond & route</li>
+                            <li>Social Media Agent - Post & engage</li>
+                            <li>Data Entry Agent - Extract & update</li>
+                            <li>Lead Qualification Agent - Chat & book</li>
+                            <li>Scheduling Agent - Book & remind</li>
+                            <li>No-code setup in minutes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NicheHub -->
+            <div class="concept-card">
+                <div class="concept-content">
+                    <h2>NicheHub</h2>
+                    <p>Platform for building and monetizing micro-communities. Think Shopify for niche social networks.</p>
+                    <div class="concept-stats">
+                        <div class="stat">
+                            <div class="stat-value">$250B</div>
+                            <div class="stat-label">Creator Economy</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">25%</div>
+                            <div class="stat-label">YoY Growth</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$29</div>
+                            <div class="stat-label">Monthly Price</div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-links">
+                        <a href="./nichehub/index.html" class="btn btn-primary">View Landing Page</a>
+                        <a href="./nichehub/README.md" class="btn btn-secondary">Read Business Plan</a>
+                    </div>
+                </div>
+                
+                <div class="concept-preview">
+                    <div class="preview-content">
+                        <h4>Platform Features</h4>
+                        <ul>
+                            <li>Instant community setup</li>
+                            <li>Multiple monetization options</li>
+                            <li>Native iOS/Android apps</li>
+                            <li>Member discovery algorithm</li>
+                            <li>Event management</li>
+                            <li>5% transaction fee only</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow Recovery -->
+            <div class="concept-card">
+                <div class="concept-content">
+                    <h2>Workflow Recovery Agency</h2>
+                    <p>Service that cleans up messy tech stacks for small businesses. Fix integrations, automate manual work, cut SaaS costs.</p>
+                    <div class="concept-stats">
+                        <div class="stat">
+                            <div class="stat-value">15+</div>
+                            <div class="stat-label">Avg SaaS Tools</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$12B</div>
+                            <div class="stat-label">Market Size</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$3.5K</div>
+                            <div class="stat-label">Project Fee</div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-links">
+                        <a href="./workflow-recovery/index.html" class="btn btn-primary">View Landing Page</a>
+                        <a href="./workflow-recovery/README.md" class="btn btn-secondary">Read Business Plan</a>
+                    </div>
+                </div>
+                
+                <div class="concept-preview">
+                    <div class="preview-content">
+                        <h4>Services</h4>
+                        <ul>
+                            <li>Tech Stack Audit - $1,000</li>
+                            <li>Workflow Recovery - $3,500</li>
+                            <li>Monthly Maintenance - $750/mo</li>
+                            <li>Zapier/Make integrations</li>
+                            <li>Cut SaaS costs by 40%</li>
+                            <li>Automate manual processes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hyperlocal News -->
+            <div class="concept-card">
+                <div class="concept-content">
+                    <h2>Hyperlocal Newsletter Network</h2>
+                    <p>Network of neighborhood email newsletters. Big media ignores small communities - this fills the gap with local news and events.</p>
+                    <div class="concept-stats">
+                        <div class="stat">
+                            <div class="stat-value">1,800+</div>
+                            <div class="stat-label">Local Papers Closed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$100B</div>
+                            <div class="stat-label">Local Ad Market</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$5.5K</div>
+                            <div class="stat-label">Mo/Newsletter</div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-links">
+                        <a href="./hyperlocal-news/index.html" class="btn btn-primary">View Landing Page</a>
+                        <a href="./hyperlocal-news/README.md" class="btn btn-secondary">Read Business Plan</a>
+                    </div>
+                </div>
+                
+                <div class="concept-preview">
+                    <div class="preview-content">
+                        <h4>Revenue Streams</h4>
+                        <ul>
+                            <li>Local business sponsorships</li>
+                            <li>Premium subscriptions</li>
+                            <li>Classified listings</li>
+                            <li>Event ticket sales</li>
+                            <li>20 newsletters = $110K MRR</li>
+                            <li>AI-assisted content creation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Claude Setup -->
+            <div class="concept-card">
+                <div class="concept-content">
+                    <h2>AI Chatbot Setup Service</h2>
+                    <p>Service that sets up Claude-powered chatbots for local businesses. Customer support, lead qualification, appointment booking.</p>
+                    <div class="concept-stats">
+                        <div class="stat">
+                            <div class="stat-value">$15B</div>
+                            <div class="stat-label">Conv. AI Market</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$750</div>
+                            <div class="stat-label">Setup Fee</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$300</div>
+                            <div class="stat-label">Monthly Retainer</div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-links">
+                        <a href="./claude-setup/index.html" class="btn btn-primary">View Landing Page</a>
+                        <a href="./claude-setup/README.md" class="btn btn-secondary">Read Business Plan</a>
+                    </div>
+                </div>
+                
+                <div class="concept-preview">
+                    <div class="preview-content">
+                        <h4>Target Industries</h4>
+                        <ul>
+                            <li>Dental & Healthcare</li>
+                            <li>Home Services (HVAC, plumbing)</li>
+                            <li>Salons & Spas</li>
+                            <li>Accounting & Legal</li>
+                            <li>24/7 customer support</li>
+                            <li>No coding required</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Six business concepts researched from Reddit and market analysis. Ready to execute.</p>
+        </div>
+    </footer>
+</body>
+</html>
